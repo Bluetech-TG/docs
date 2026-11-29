@@ -40,7 +40,9 @@ RUN npm install -g serve@14
 
 WORKDIR /app
 
-COPY --from=builder /app/dist ./dist
+COPY --from=builder --chown=node:node /app/dist ./dist
+
+USER node
 
 EXPOSE 4321
 

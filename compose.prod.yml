@@ -1,0 +1,11 @@
+services:
+  docs:
+    build:
+      context: .
+      target: production
+      args:
+        ASTRO_BASE: ${ASTRO_BASE:-/docs}
+        ASTRO_SITE: ${ASTRO_SITE:-https://bluetech-tg.github.io}
+    ports:
+      - "${DOCS_PORT:-4321}:4321"
+    restart: unless-stopped

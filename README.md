@@ -69,8 +69,13 @@ docker compose up
 ### Lancer en production (build statique)
 
 ```bash
-docker build --target production -t docs-prod .
-docker run -p 4321:4321 docs-prod
+docker compose -f compose.prod.yml up --build -d
+```
+
+Ou avec des variables personnalisées (ex. domaine racine) :
+
+```bash
+ASTRO_BASE=/ ASTRO_SITE=https://docs.228007.xyz docker compose -f compose.prod.yml up --build -d
 ```
 
 ## Déploiement
