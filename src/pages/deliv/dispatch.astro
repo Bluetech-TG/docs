@@ -1,0 +1,202 @@
+---
+const base = import.meta.env.BASE_URL;
+const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.bluetechtg.deliv";
+const OG_IMAGE_URL = "https://bluetech-tg.github.io/docs/deliv/feature-graphic.png";
+const CANONICAL_URL = "https://bluetech-tg.github.io/docs/deliv/dispatch/";
+const PAGE_TITLE = "Tournée Deliv — Ouvrir dans l'application";
+const PAGE_DESC =
+  "Importe instantanément cette tournée de livraison dans Deliv (offline-first, itinéraire optimisé, suivi caisse).";
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{PAGE_TITLE}</title>
+    <meta name="description" content={PAGE_DESC} />
+    <link rel="canonical" href={CANONICAL_URL} />
+    <link rel="icon" href={`${base}deliv/icon.png`} />
+
+    <!-- OpenGraph / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Deliv — Bluetech TG" />
+    <meta property="og:title" content={PAGE_TITLE} />
+    <meta property="og:description" content={PAGE_DESC} />
+    <meta property="og:url" content={CANONICAL_URL} />
+    <meta property="og:image" content={OG_IMAGE_URL} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={PAGE_TITLE} />
+    <meta name="twitter:description" content={PAGE_DESC} />
+    <meta name="twitter:image" content={OG_IMAGE_URL} />
+
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: #f8fafc;
+        color: #0f172a;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      .card {
+        width: 100%;
+        max-width: 420px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 24px;
+        padding: 32px 24px;
+        text-align: center;
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      }
+      .icon {
+        width: 72px;
+        height: 72px;
+        border-radius: 18px;
+        margin-bottom: 16px;
+        box-shadow: 0 4px 12px rgba(31, 122, 224, 0.2);
+      }
+      h1 {
+        margin: 0 0 10px;
+        font-size: 21px;
+        font-weight: 800;
+      }
+      p {
+        margin: 0 0 24px;
+        font-size: 14px;
+        line-height: 1.55;
+        color: #475569;
+      }
+      .btn-primary {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 14px 18px;
+        border-radius: 14px;
+        background: #1f7ae0;
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+        margin-bottom: 14px;
+      }
+      .btn-primary.hidden {
+        display: none;
+      }
+      .store-link {
+        display: inline-block;
+        margin-top: 4px;
+      }
+      .store-link img {
+        height: 46px;
+        width: auto;
+      }
+      .hint {
+        margin-top: 16px;
+        margin-bottom: 0;
+        font-size: 12px;
+        color: #64748b;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #0a0a0a;
+          color: #f8fafc;
+        }
+        .card {
+          background: #171717;
+          border-color: #262626;
+        }
+        p {
+          color: #a3a3a3;
+        }
+        .hint {
+          color: #737373;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <img class="icon" src={`${base}deliv/icon.png`} alt="Deliv" width="72" height="72" />
+      <h1 id="title-text">Tournée Deliv prête</h1>
+      <p id="status-text">
+        Ouverture automatique de l'application Deliv pour importer les colis...
+      </p>
+      <a id="open-app-btn" class="btn-primary" href="deliv://">
+        Ouvrir dans Deliv
+      </a>
+      <a
+        id="store-btn"
+        class="store-link"
+        href={PLAY_STORE_URL}
+        aria-label="Télécharger Deliv sur Google Play"
+      >
+        <img src={`${base}deliv/google-badge.png`} alt="Disponible sur Google Play" height="46" />
+      </a>
+      <p id="hint-text" class="hint">
+        Tu n'as pas encore Deliv ? Installe l'application sur Google Play puis appuie de nouveau sur le lien.
+      </p>
+    </main>
+
+    <script is:inline>
+      (function () {
+        var isEn =
+          typeof navigator !== "undefined" &&
+          typeof navigator.language === "string" &&
+          navigator.language.toLowerCase().startsWith("en");
+
+        var copy = isEn
+          ? {
+              readyTitle: "Deliv tour ready",
+              openingStatus: "Opening the Deliv app to import the packages...",
+              openCta: "Open in Deliv",
+              invalidTitle: "Invalid dispatch link",
+              invalidStatus:
+                "This dispatch link is incomplete or invalid. Ask your partner for a new link.",
+              hint: "Don't have Deliv yet? Install it from Google Play and tap the link again.",
+            }
+          : {
+              readyTitle: "Tournée Deliv prête",
+              openingStatus:
+                "Ouverture automatique de l'application Deliv pour importer les colis...",
+              openCta: "Ouvrir dans Deliv",
+              invalidTitle: "Lien de dispatch invalide",
+              invalidStatus:
+                "Ce lien de dispatch est incomplet ou invalide. Demande un nouveau lien à ton partenaire.",
+              hint: "Tu n'as pas encore Deliv ? Installe l'application sur Google Play puis appuie de nouveau sur le lien.",
+            };
+
+        var titleEl = document.getElementById("title-text");
+        var statusEl = document.getElementById("status-text");
+        var openBtn = document.getElementById("open-app-btn");
+        var hintEl = document.getElementById("hint-text");
+
+        titleEl.textContent = copy.readyTitle;
+        openBtn.textContent = copy.openCta;
+        hintEl.textContent = copy.hint;
+
+        var params = new URLSearchParams(window.location.search);
+        var rawData = params.get("data");
+
+        if (rawData && /^[A-Za-z0-9_-]+$/.test(rawData)) {
+          var deepLink = "deliv://dispatch?data=" + encodeURIComponent(rawData);
+          openBtn.setAttribute("href", deepLink);
+          statusEl.textContent = copy.openingStatus;
+          window.location.href = deepLink;
+        } else {
+          titleEl.textContent = copy.invalidTitle;
+          statusEl.textContent = copy.invalidStatus;
+          openBtn.classList.add("hidden");
+        }
+      })();
+    </script>
+  </body>
+</html>
