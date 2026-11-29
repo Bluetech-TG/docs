@@ -46,6 +46,30 @@ npm install
 npm run dev
 ```
 
+## Docker
+
+### Variables d'environnement
+
+| Variable | Défaut | Description |
+|---|---|---|
+| `DOCS_PORT` | `4321` | Port exposé sur l'hôte |
+
+Aucun fichier `.env` requis pour le dev local — la seule variable est optionnelle.
+
+### Lancer en développement (hot-reload)
+
+```bash
+docker compose up
+# Ouvrir http://localhost:4321
+```
+
+### Lancer en production (build statique)
+
+```bash
+docker build --target production -t docs-prod .
+docker run -p 4321:4321 docs-prod
+```
+
 ## Déploiement
 
 Automatique : push sur `main`, le workflow `.github/workflows/deploy.yml`
