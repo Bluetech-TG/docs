@@ -55,6 +55,7 @@ npm run dev
 | `DOCS_PORT` | `4321` | Port exposé sur l'hôte |
 | `ASTRO_BASE` | `/docs` | Préfixe d'URL (`/docs` pour GitHub Pages, `/` pour un domaine racine) |
 | `ASTRO_SITE` | `https://bluetech-tg.github.io` | URL publique du site |
+| `ASTRO_ALLOWED_HOSTS` | `true` | Hôtes autorisés pour Vite (`true` = tous, ou liste séparée par des virgules) |
 
 Aucun fichier `.env` requis pour le dev local — la seule variable est optionnelle.
 

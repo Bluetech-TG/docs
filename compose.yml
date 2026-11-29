@@ -6,6 +6,7 @@ services:
     environment:
       ASTRO_BASE: ${ASTRO_BASE:-/docs}
       ASTRO_SITE: ${ASTRO_SITE:-https://bluetech-tg.github.io}
+      ASTRO_ALLOWED_HOSTS: ${ASTRO_ALLOWED_HOSTS:-true}
     ports:
       - "${DOCS_PORT:-4321}:4321"
     volumes:
