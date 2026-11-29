@@ -31,17 +31,20 @@ const pathname = Astro.url.pathname;
 const isFr = explicitLang === "fr" || pathname.includes("/fr/");
 const lang = isFr ? "fr" : "en";
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
 // Automatic alternate URL computation
 let alternateUrl = explicitAlt;
 if (!alternateUrl) {
   if (isFr) {
     alternateUrl = pathname.replace("/fr/", "/");
   } else {
-    const baseMatch = pathname.match(/^\/docs\/([^/]+)\/(.*)$/);
+    const relPath = base && pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
+    const baseMatch = relPath.match(/^\/([^/]+)\/(.*)$/);
     if (baseMatch) {
       const projectSlug = baseMatch[1];
       const rest = baseMatch[2];
-      alternateUrl = `/docs/${projectSlug}/fr/${rest}`;
+      alternateUrl = `${base}/${projectSlug}/fr/${rest}`;
     }
   }
 }
@@ -51,7 +54,6 @@ const frUrl = isFr ? pathname : alternateUrl;
 
 // OpenGraph & Meta image resolution
 const site = (Astro.site ? Astro.site.toString() : "https://bluetech-tg.github.io").replace(/\/$/, "");
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 let ogImageRelative = explicitImage;
 if (!ogImageRelative) {

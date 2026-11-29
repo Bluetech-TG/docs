@@ -22,6 +22,11 @@ CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
 # ── Build ─────────────────────────────────────────────────────────────────────
 FROM base AS builder
 
+ARG ASTRO_BASE=/
+ARG ASTRO_SITE=https://docs.228007.xyz
+ENV ASTRO_BASE=${ASTRO_BASE}
+ENV ASTRO_SITE=${ASTRO_SITE}
+
 RUN npm ci
 
 COPY . .

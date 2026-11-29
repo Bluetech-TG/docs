@@ -3,6 +3,9 @@ services:
     build:
       context: .
       target: development
+    environment:
+      ASTRO_BASE: ${ASTRO_BASE:-/}
+      ASTRO_SITE: ${ASTRO_SITE:-https://docs.228007.xyz}
     ports:
       - "${DOCS_PORT:-4321}:4321"
     volumes:

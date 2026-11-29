@@ -53,6 +53,8 @@ npm run dev
 | Variable | Défaut | Description |
 |---|---|---|
 | `DOCS_PORT` | `4321` | Port exposé sur l'hôte |
+| `ASTRO_BASE` | `/` | Préfixe d'URL (`/` pour un domaine racine, `/docs` pour GitHub Pages) |
+| `ASTRO_SITE` | `https://docs.228007.xyz` | URL publique du site |
 
 Aucun fichier `.env` requis pour le dev local — la seule variable est optionnelle.
 
