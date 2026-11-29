@@ -4,8 +4,8 @@ services:
       context: .
       target: development
     environment:
-      ASTRO_BASE: ${ASTRO_BASE:-/}
-      ASTRO_SITE: ${ASTRO_SITE:-https://docs.228007.xyz}
+      ASTRO_BASE: ${ASTRO_BASE:-/docs}
+      ASTRO_SITE: ${ASTRO_SITE:-https://bluetech-tg.github.io}
     ports:
       - "${DOCS_PORT:-4321}:4321"
     volumes:
