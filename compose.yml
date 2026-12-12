@@ -8,7 +8,7 @@ services:
       ASTRO_SITE: ${ASTRO_SITE:-https://bluetech-tg.github.io}
       ASTRO_ALLOWED_HOSTS: ${ASTRO_ALLOWED_HOSTS:-true}
     ports:
-      - "${DOCS_PORT:-4321}:4321"
+      - "127.0.0.1:${DOCS_PORT:-4321}:4321"
     volumes:
       - .:/app
       - /app/node_modules
